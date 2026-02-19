@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Secure Auth</title>
+    <style>body { font-family: sans-serif; padding: 50px; text-align: center; }</style>
+</head>
+<body>
+    <h2>User Registration & Login</h2>
+    <input type="text" id="user" placeholder="Username"><br><br>
+    <input type="password" id="pass" placeholder="Password"><br><br>
+    <button onclick="handleAuth('register')">Register</button>
+    <button onclick="handleAuth('login')">Login</button>
+
+    <script>
+        async function handleAuth(type) {
+            const username = document.getElementById('user').value;
+            const password = document.getElementById('pass').value;
+
+            const res = await fetch(`/api/auth/${type}`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ username, password })
+            });
+
+            const data = await res.json();
+            if (data.token) {
+                localStorage.setItem('token', data.token);
+                alert("Login Success! Token saved.");
+            } else {
+                alert(data.message || JSON.stringify(data.errors));
+            }
+        }
+    </script>
+</body>
+</html>
